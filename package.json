@@ -1,0 +1,19 @@
+{
+  "name": "zenvora-wa-service",
+  "version": "1.0.0",
+  "description": "Self-hosted WhatsApp API for Zenvora storefront (Baileys multi-device)",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc.14",
+    "qrcode": "^1.5.4",
+    "pino": "^9.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

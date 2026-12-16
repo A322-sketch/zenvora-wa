@@ -1,0 +1,30 @@
+# Render Blueprint for the Zenvora WhatsApp service (free plan).
+#
+# NOTE: Render only reads render.yaml from the REPOSITORY ROOT. If you deploy
+# via Blueprint, copy this file to the repo root (rootDir below already points
+# at wa-service). If you create the Web Service manually in the dashboard
+# (see RENDER-SETUP.md), this file is just a record of the same settings.
+#
+# Free plan reality: the service sleeps after 15 minutes idle and takes
+# ~1 minute to wake. The store queues retryable messages and resends them
+# via /api/cron/whatsapp-retry, so messages are delayed, not lost.
+services:
+  - type: web
+    name: zenvora-wa
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_URL
+        value: https://zenvora.alizain.indevs.in
+      # Set this yourself in the Render dashboard to a long random value.
+      # The SAME value goes into Zenvora Admin -> Settings -> WhatsApp ->
+      # API Token. Never share it in chat.
+      - key: WA_API_TOKEN
+        sync: false
