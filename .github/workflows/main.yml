@@ -1,0 +1,37 @@
+name: Zenvora WhatsApp Sender
+
+# Runs the WhatsApp sender every 5 minutes: it claims queued order
+# messages from the Zenvora store and sends them via Baileys.
+# Notes:
+# - Scheduled workflows only run from the default branch.
+# - In a public repository, GitHub disables scheduled workflows after
+#   60 days without repository activity — push any small commit before
+#   then to keep the schedule alive.
+# - The token comes from the WA_API_TOKEN repository secret
+#   (Settings -> Secrets and variables -> Actions). Never put it in code.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: whatsapp-sender
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node sender.js
+        env:
+          WA_API_TOKEN: ${{ secrets.WA_API_TOKEN }}
